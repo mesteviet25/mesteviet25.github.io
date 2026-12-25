@@ -1,7 +1,6 @@
 ---
 /**
- * Numbered index rows, the site's one repeating structure. Used by the home
- * page, the project index and the blog index.
+ * Clean editorial article list used by the blog index and home page.
  */
 interface Item {
   href: string;
@@ -13,23 +12,21 @@ interface Item {
 
 interface Props {
   items: Item[];
-  start?: number;
 }
 
-const { items, start = 1 } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<div class="index">
+<div class="article-list">
   {
-    items.map((item, i) => (
-      <a class="row reveal" href={item.href} style={`--i:${i + 1}`}>
-        <span class="row__num">{String(i + start).padStart(2, '0')}</span>
+    items.map((item) => (
+      <a class={`article-row${item.image ? '' : ' article-row--no-image'}`} href={item.href}>
+        <span class="article-row__date">{item.meta}</span>
         <div>
-          {item.image && <img class="row__shot" src={item.image} alt="" loading="lazy" />}
-          <h2 class="row__title">{item.title}</h2>
-          <p class="row__summary">{item.summary}</p>
+          <h2 class="article-row__title">{item.title}</h2>
+          <p class="article-row__summary">{item.summary}</p>
         </div>
-        <span class="row__meta">{item.meta}</span>
+        {item.image && <img class="article-row__thumb" src={item.image} alt="" loading="lazy" />}
       </a>
     ))
   }

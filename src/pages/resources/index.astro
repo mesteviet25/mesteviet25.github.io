@@ -7,32 +7,38 @@ import { resources } from '../../data/resources';
   title="Resources — Stevie Thomas"
   description="Free, technical coaching resources on hitting: bat tracking, swing mechanics, and how to read the numbers."
 >
-  <section style="padding: clamp(2.5rem, 7vw, 4.5rem) 0 0;">
-    <p class="eyebrow reveal" style="--i:0">Resources</p>
-    <h1 class="reveal" style="--i:1">Coaching resources</h1>
+  <section class="page-head">
+    <h1>Coaching resources</h1>
+    <p class="page-head__sub">
+      Free interactive tools built for coaches, hitters, and analysts to inspect swing signals and
+      public batted-ball data directly in the browser.
+    </p>
   </section>
 
-  <div style="margin-top: clamp(2rem, 6vw, 3rem);">
-    {
-      resources.map((r) => (
-        <a class="viewer-card reveal" href={r.href ?? `/resources/${r.slug}/`}>
-          {r.preview && (
-            <span class="viewer-card__shot">
-              <img src={r.preview} alt={`${r.title} preview`} loading="lazy" />
+  <section class="section-block" aria-label="Interactive tools">
+    <div class="exhibits-grid">
+      {
+        resources.map((r) => (
+          <a class="exhibit-card" href={r.href ?? `/resources/${r.slug}/`}>
+            {r.preview && (
+              <span class="exhibit-card__media">
+                <img src={r.preview} alt={`${r.title} preview`} loading="lazy" />
+              </span>
+            )}
+            <span class="exhibit-card__body">
+              <span class="exhibit-card__kind">
+                {r.kind} ({r.audience})
+              </span>
+              <h2>{r.title}</h2>
+              <p class="exhibit-card__summary">{r.summary}</p>
+              <span class="exhibit-card__footer">
+                <span class="exhibit-card__topics">{r.tags.join(', ')}</span>
+                <span class="exhibit-card__action">Launch exhibit</span>
+              </span>
             </span>
-          )}
-          <span class="viewer-card__body">
-            <span class="viewer-card__kind">{r.kind}</span>
-            <h2>{r.title}</h2>
-            <p>{r.summary}</p>
-            <ul class="res-card__tags">
-              {r.tags.map((t) => (
-                <li>{t}</li>
-              ))}
-            </ul>
-          </span>
-        </a>
-      ))
-    }
-  </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
 </Base>
