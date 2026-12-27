@@ -13,8 +13,12 @@ const posts = (await getCollection('blog'))
   description="Writing on hitting, swing data, coaching, and whatever else is holding my attention."
 >
   <section class="page-head">
+    <span class="status-badge">
+      <span class="status-dot" aria-hidden="true"></span>
+      Working Papers &amp; Essays
+    </span>
     <h1>Blog</h1>
-    <p class="page-head__sub">
+    <p class="subhead">
       Working papers and essays on hitting mechanics, motor learning, swing variability, and public
       baseball data.
     </p>
@@ -38,7 +42,7 @@ const posts = (await getCollection('blog'))
           }))}
         />
       ) : (
-        <p style="color: var(--ink-muted);">Nothing published yet.</p>
+        <p class="subhead">Nothing published yet.</p>
       )
     }
   </section>

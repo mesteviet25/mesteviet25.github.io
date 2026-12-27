@@ -8,8 +8,12 @@ import { resources } from '../../data/resources';
   description="Free, technical coaching resources on hitting: bat tracking, swing mechanics, and how to read the numbers."
 >
   <section class="page-head">
+    <span class="status-badge">
+      <span class="status-dot status-dot--live" aria-hidden="true"></span>
+      Interactive WebGL Exhibits
+    </span>
     <h1>Coaching resources</h1>
-    <p class="page-head__sub">
+    <p class="subhead">
       Free interactive tools built for coaches, hitters, and analysts to inspect swing signals and
       public batted-ball data directly in the browser.
     </p>
@@ -26,14 +30,24 @@ import { resources } from '../../data/resources';
               </span>
             )}
             <span class="exhibit-card__body">
-              <span class="exhibit-card__kind">
-                {r.kind} ({r.audience})
+              <span class="exhibit-card__top">
+                <span class="exhibit-card__kind">
+                  {r.kind} · {r.audience}
+                </span>
+                <span class="status-badge">
+                  <span class="status-dot status-dot--live" aria-hidden="true"></span>
+                  Live
+                </span>
               </span>
-              <h2>{r.title}</h2>
+              <h3>{r.title}</h3>
               <p class="exhibit-card__summary">{r.summary}</p>
               <span class="exhibit-card__footer">
-                <span class="exhibit-card__topics">{r.tags.join(', ')}</span>
-                <span class="exhibit-card__action">Launch exhibit</span>
+                <span class="tag-row">
+                  {r.tags.map((tag) => (
+                    <span class="tag-chip">{tag}</span>
+                  ))}
+                </span>
+                <span class="exhibit-card__action">Launch exhibit →</span>
               </span>
             </span>
           </a>

@@ -1,5 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const interests = [
+  'Applying biomedical engineering and data science to produce elite athlete results',
+  'Inter-swing variability, motor control, and movement compression in hitters',
+  'Real-time hitting games powered by HitTrax and Blast Motion telemetry',
+  'Motor learning and ecological dynamics in practical coaching environments',
+  'Pursuing greatness in Sunday Men’s League',
+];
 ---
 
 <Base
@@ -8,25 +16,27 @@ import Base from '../layouts/Base.astro';
 >
   <section class="about-hero">
     <div>
+      <span class="status-badge" style="margin-bottom: 16px;">
+        <span class="status-dot" aria-hidden="true"></span>
+        Tampa, Florida
+      </span>
       <h1>Stevie Thomas</h1>
-      <p class="lede">
+      <p class="subhead" style="margin-top: 16px;">
         Hitting trainer with Driveline Baseball, Biomedical Engineering graduate, and former
         collegiate player across UMD, CUA, and UConn.
       </p>
     </div>
-    <img
-      class="about-portrait"
-      src="/images/stevie-thomas.jpg"
-      alt="Stevie Thomas"
-    />
+    <div class="about-portrait-frame">
+      <img class="about-portrait" src="/images/stevie-thomas.jpg" alt="Stevie Thomas" />
+    </div>
   </section>
 
   <section class="about-body">
     <div class="prose" style="margin-top: 0;">
       <p>
-        My name is Stevie Thomas. I'm currently a hitting trainer with Driveline Baseball. After
+        My name is Stevie Thomas. I’m currently a hitting trainer with Driveline Baseball. After
         finishing my collegiate baseball career across UMD, CUA, and UConn, while earning my
-        bachelor's in Biomedical Engineering, I decided to pursue baseball as a full-time career.
+        bachelor’s in Biomedical Engineering, I decided to pursue baseball as a full-time career.
       </p>
       <p>
         As an uncoordinated, unathletic, and nerdy kid, baseball was never easy for me. I developed
@@ -38,21 +48,32 @@ import Base from '../layouts/Base.astro';
       </p>
 
       <h2>Current interests</h2>
-      <ul>
-        <li>How to best utilize my experience and technical background to get elite athlete results</li>
-        <li>Inter-swing variability in hitters</li>
-        <li>Developing an app to play hitting games using real-time Hittrax and Blast Motion data</li>
-        <li>Motor Learning and Ecological Dynamics</li>
-        <li>Greatness in my Sunday Men's League</li>
-      </ul>
+      <div class="interest-grid">
+        {interests.map((item) => <div class="interest-tile">{item}</div>)}
+      </div>
     </div>
 
     <aside class="about-aside" aria-label="External links">
       <h2>Elsewhere</h2>
       <ul class="linklist">
-        <li><a href="https://github.com/mesteviet25">GitHub</a></li>
-        <li><a href="https://x.com/stevie_t12">X (@stevie_t12)</a></li>
-        <li><a href="https://www.instagram.com/stevie_t12/">Instagram (@stevie_t12)</a></li>
+        <li>
+          <a href="https://github.com/mesteviet25">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/stevie_t12">
+            <span>X (@stevie_t12)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/stevie_t12/">
+            <span>Instagram (@stevie_t12)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
       </ul>
     </aside>
   </section>

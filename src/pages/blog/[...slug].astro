@@ -18,24 +18,30 @@ const { Content } = await render(entry);
 >
   <article>
     <header class="paper-head">
-      <p class="paper-meta">
-        {
-          entry.data.date.toLocaleDateString('en-US', {
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric',
-            timeZone: 'UTC',
-          })
-        }
-      </p>
+      <div class="paper-meta">
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          Working Paper
+        </span>
+        <span>
+          {
+            entry.data.date.toLocaleDateString('en-US', {
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric',
+              timeZone: 'UTC',
+            })
+          }
+        </span>
+      </div>
       <h1>{entry.data.title}</h1>
-      <p class="lede">{entry.data.summary}</p>
+      <p class="subhead">{entry.data.summary}</p>
     </header>
 
     <div class="prose">
       <Content />
     </div>
 
-    <a class="backlink" href="/blog/">All posts</a>
+    <a class="btn btn--secondary backlink" href="/blog/">← All posts</a>
   </article>
 </Base>

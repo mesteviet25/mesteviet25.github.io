@@ -1,6 +1,6 @@
 ---
 /**
- * Clean editorial article list used by the blog index and home page.
+ * Linear changelog-row style editorial list for blog posts.
  */
 interface Item {
   href: string;
@@ -23,7 +23,7 @@ const { items } = Astro.props;
       <a class={`article-row${item.image ? '' : ' article-row--no-image'}`} href={item.href}>
         <span class="article-row__date">{item.meta}</span>
         <div>
-          <h2 class="article-row__title">{item.title}</h2>
+          <h3 class="article-row__title">{item.title}</h3>
           <p class="article-row__summary">{item.summary}</p>
         </div>
         {item.image && <img class="article-row__thumb" src={item.image} alt="" loading="lazy" />}

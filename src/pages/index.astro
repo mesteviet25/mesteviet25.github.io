@@ -15,38 +15,77 @@ const posts = (await getCollection('blog'))
   description="Interactive 3D baseball biomechanics tools, Statcast visualizations, and writing on motor learning and hitting by Stevie Thomas."
   image="/images/biomech-lab-preview.jpg"
 >
-  <section class="home-hero" aria-label="Introduction">
-    <div>
-      <p class="home-hero__role">Hitting trainer and biomedical engineering graduate</p>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__copy">
+      <span class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        Hitting Trainer · Biomedical Engineering
+      </span>
       <h1>Swing mechanics, bat tracking, and public baseball data.</h1>
-      <p class="home-hero__summary">
-        Interactive 3D exhibits and working papers on how hitters organize movement, read swing
-        signals, and turn batted-ball physics into better coaching decisions.
+      <p class="subhead">
+        Interactive 3D exhibits and technical working papers on how hitters organize movement, read
+        swing signals, and turn batted-ball physics into better coaching decisions.
       </p>
       <div class="actions">
-        <a href="/resources/biomech-lab/" class="btn btn--primary">Open Biomech Lab</a>
-        <a href="/blog/swing-as-compression/" class="btn btn--ghost">Read the working paper</a>
+        <a href="/resources/biomech-lab/" class="btn btn--primary">Open Biomech Lab →</a>
+        <a href="/blog/" class="btn btn--secondary">Blog</a>
       </div>
     </div>
 
-    <a class="home-hero__exhibit" href="/resources/biomech-lab/">
-      <img
-        src="/images/biomech-lab-preview.jpg"
-        alt="3D motion-capture swing visualization showing bat path plane and joint segments"
-        width="640"
-        height="730"
-      />
-      <div class="home-hero__caption">
-        <strong>Biomech Lab</strong>
-        <span>15 synchronized bat and body signals</span>
+    <a class="product-panel" href="/resources/biomech-lab/">
+      <div class="product-panel__bar">
+        <span class="product-panel__title">
+          <span class="status-dot status-dot--live" aria-hidden="true"></span>
+          Biomech Lab — 3D Swing Explorer
+        </span>
+        <span class="product-panel__meta">15 synchronized signals · interactive WebGL</span>
+      </div>
+
+      <div class="product-panel__frame">
+        <div class="product-panel__media">
+          <img
+            src="/images/biomech-lab-preview.jpg"
+            alt="3D motion-capture swing visualization showing bat path plane and joint segments"
+            width="640"
+            height="730"
+          />
+        </div>
+        <div class="product-panel__aside">
+          <div>
+            <span class="eyebrow">Featured Exhibit</span>
+            <h2 style="font-size: 24px; margin-top: 8px;">Inspect the full swing frame by frame.</h2>
+            <p class="subhead" style="font-size: 14px; margin-top: 10px;">
+              Scrub an averaged 3D motion-capture swing alongside bat speed, attack angle, vertical
+              bat angle, connection, and joint kinematics.
+            </p>
+          </div>
+
+          <ul class="spec-list">
+            <li class="spec-item">
+              <span class="spec-item__k">Kinematics</span>
+              <span class="spec-item__v">15 body &amp; bat segments synced on a millisecond clock</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item__k">Signals</span>
+              <span class="spec-item__v">Attack angle, VAA, HAA, VBA, connection, and hand/bat velocity</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item__k">Runtime</span>
+              <span class="spec-item__v">Runs directly in the browser — zero account or backend</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </a>
   </section>
 
   <section class="section-block" aria-labelledby="resources-heading">
     <div class="section-bar">
-      <h2 id="resources-heading">Interactive resources</h2>
-      <a class="section-bar__link" href="/resources/">All resources</a>
+      <div class="section-bar__left">
+        <span class="eyebrow">Interactive Tools</span>
+        <h2 id="resources-heading">Coaching &amp; analytics exhibits</h2>
+      </div>
+      <a class="link-accent" href="/resources/">All resources →</a>
     </div>
 
     <div class="exhibits-grid">
@@ -59,12 +98,22 @@ const posts = (await getCollection('blog'))
               </span>
             )}
             <span class="exhibit-card__body">
-              <span class="exhibit-card__kind">{r.kind}</span>
+              <span class="exhibit-card__top">
+                <span class="exhibit-card__kind">{r.kind}</span>
+                <span class="status-badge">
+                  <span class="status-dot status-dot--live" aria-hidden="true"></span>
+                  Live
+                </span>
+              </span>
               <h3>{r.title}</h3>
               <p class="exhibit-card__summary">{r.summary}</p>
               <span class="exhibit-card__footer">
-                <span class="exhibit-card__topics">{r.tags.join(', ')}</span>
-                <span class="exhibit-card__action">Open tool</span>
+                <span class="tag-row">
+                  {r.tags.map((tag) => (
+                    <span class="tag-chip">{tag}</span>
+                  ))}
+                </span>
+                <span class="exhibit-card__action">Launch →</span>
               </span>
             </span>
           </a>
@@ -77,8 +126,11 @@ const posts = (await getCollection('blog'))
     posts.length > 0 && (
       <section class="section-block" aria-labelledby="writing-heading">
         <div class="section-bar">
-          <h2 id="writing-heading">Recent writing</h2>
-          <a class="section-bar__link" href="/blog/">All posts</a>
+          <div class="section-bar__left">
+            <span class="eyebrow">Working Papers</span>
+            <h2 id="writing-heading">Recent writing</h2>
+          </div>
+          <a class="link-accent" href="/blog/">All posts →</a>
         </div>
 
         <IndexList
@@ -100,16 +152,19 @@ const posts = (await getCollection('blog'))
   }
 
   <section class="section-block" aria-labelledby="about-heading">
-    <div class="home-about">
+    <div class="bio-banner">
       <img src="/images/stevie-thomas.jpg" alt="Stevie Thomas" loading="lazy" />
       <div>
-        <h2 id="about-heading" style="margin-bottom: 0.75rem;">About Stevie</h2>
-        <p style="margin: 0 0 1.25rem; max-width: 56ch; color: var(--ink-muted);">
+        <span class="eyebrow" style="margin-bottom: 8px;">Background</span>
+        <h2 id="about-heading">About Stevie</h2>
+        <p>
           Hitting trainer with Driveline Baseball and former collegiate player across UMD, CUA, and
           UConn with a bachelor’s in Biomedical Engineering. Focused on bridging technical research
           and practical athlete development.
         </p>
-        <a class="section-bar__link" href="/about/">Read full background</a>
+        <div class="actions">
+          <a class="btn btn--secondary" href="/about/">Read full background →</a>
+        </div>
       </div>
     </div>
   </section>
